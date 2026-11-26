@@ -24,6 +24,7 @@ below have their own bindings.
 | `Shift+H` | Previous adjacent tab, not last-used tab |
 | `r` or `Ctrl+r` | Rename tab. Keep Ctrl held while pressing A then R, or release it before R. Replaces the former repeat-resize shortcut. |
 | `o` | Rexessions fuzzy session picker with terminal previews |
+| `u` | Find URLs in the focused pane’s scrollback with a floating fzf picker |
 | `Shift+S` or `Shift+'` (`"` on US keyboards) | Built-in session switcher |
 | `Shift+R` | Reload configuration |
 
@@ -70,6 +71,17 @@ pane.
 The restore picker occupies 80% of the tab's width and height, displays pane
 labels with numbered rows, and ignores global `FZF_DEFAULT_OPTS` and
 `FZF_DEFAULT_OPTS_FILE`. The new-floating-pane action uses Rex's own sizing.
+
+## URL picker
+
+**Ctrl+A u** opens [rex-fzf-url](https://github.com/devert/rex-fzf-url), installed
+at `~/.config/rex/plugins/rex-fzf-url`. Type to fuzzy-filter; Enter opens the
+selection in your browser, Ctrl+Y copies it and closes the picker, Tab selects
+multiple URLs, and Escape cancels.
+
+The plugin reads the focused pane’s screen and scrollback, capped at the most
+recent 512 KiB by default. It cannot retrieve history held internally by a
+fullscreen application rather than Rex’s terminal scrollback.
 
 ## Copy mode / scrollback
 

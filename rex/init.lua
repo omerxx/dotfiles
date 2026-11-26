@@ -290,6 +290,9 @@ end
 rex.bind("ctrl+q", "client.window.fullscreen.toggle")
 rex.bind("ctrl+'", "com.superlogical.terminal.clear")
 
+-- URLs from the focused pane’s scrollback, in a floating fuzzy picker.
+require("plugins.rex-fzf-url").setup({ key = "ctrl+a>u" })
+
 -- Rexessions: local sessions with fuzzy search and terminal previews.
 dofile(os.getenv("HOME") .. "/projects/rexessions/init.lua").setup({
   key = "ctrl+a>o",
