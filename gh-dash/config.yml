@@ -87,7 +87,7 @@ keybindings:
       name: code review
       command: >
         tmux new-window -n "PR-{{.PrNumber}}" 
-        'wt switch pr:{{.PrNumber}} -x "opencode --prompt `@code-reviewer: review-pr-for-this-branch`"'
+        'tuicr pr {{.PrNumber}}'
 
 theme:
   colors:

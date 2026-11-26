@@ -1,5 +1,11 @@
 font-size = 19
+command = /bin/zsh -l
 background-blur-radius = 20
 mouse-hide-while-typing = true
-window-decoration = false
+window-decoration = auto
 macos-option-as-alt = true
+theme = Catppuccin Mocha
+macos-titlebar-style = hidden
+custom-shader = ~/.config/ghostty/shaders/space.glsl
+window-padding-x = 10
+window-padding-y = 10

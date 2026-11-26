@@ -1,0 +1,8 @@
+theme = "catppuccin-mocha"
+mode = "split"        # auto, split, stack
+vcs = "git"          # git, jj
+watch = false
+exclude_untracked = false
+line_numbers = true
+wrap_lines = false
+agent_notes = true

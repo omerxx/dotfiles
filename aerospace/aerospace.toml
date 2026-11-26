@@ -56,15 +56,11 @@ if.app-name-regex-substring = 'finder'
 run = 'layout floating'
 
 [[on-window-detected]]
-if.app-name-regex-substring = 'safari'
+if.app-name-regex-substring = 'Safari'
 run = 'layout floating'
  
 [[on-window-detected]]
-if.app-name-regex-substring = 'dicord'
-run = 'layout floating'
-
-[[on-window-detected]]
-if.app-name-regex-substring = 'mail'
+if.app-name-regex-substring = 'Mail'
 run = 'layout floating'
 
 [[on-window-detected]]
@@ -76,8 +72,32 @@ if.app-name-regex-substring = 'quicktime'
 run = 'layout floating'
 
 [[on-window-detected]]
-if.app-name-regex-substring = 'discord'
+if.app-name-regex-substring = 'Discord'
 run = 'layout floating'
+
+[[on-window-detected]]
+if.app-name-regex-substring = 'Final'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-name-regex-substring = 'Preview'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-name-regex-substring = '1Password'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-name-regex-substring = 'PromptSmart'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-name-regex-substring = 'Bazecor'
+run = 'layout floating'
+
+# Include the local AeroSpace CLI for exec-* commands and helper scripts.
+[exec.env-vars]
+PATH = '${HOME}/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:${PATH}'
 
 # Possible values: (qwerty|dvorak)
 # See https://nikitabobko.github.io/AeroSpace/guide#key-mapping
@@ -94,10 +114,23 @@ preset = 'qwerty'
 [gaps]
 # inner.vertical =   500
 inner.horizontal = [{ monitor.main = 40 }, 10]
-outer.left =       [{ monitor.main = 350 }, 20]
-outer.right =      [{ monitor.main = 350 }, 20]
-outer.bottom =     [{ monitor.main = 100 }, 10]
-outer.top =        [{ monitor.main = 100 }, 10]
+outer.left =       [{ monitor.main = 500 }, 20]
+outer.right =      [{ monitor.main = 500 }, 20]
+outer.bottom =     [{ monitor.main = 50 }, 10]
+outer.top =        [{ monitor.main = 50 }, 10]
+
+# inner.horizontal = 10
+# outer.left =       20
+# outer.right =      20
+# outer.bottom =     10
+# outer.top =        10
+#
+# inner.horizontal = [{ monitor.main = 40 }, 10]
+# outer.left =       [{ monitor.main = 500 }, 20]
+# outer.right =      [{ monitor.main = 500 }, 20]
+# outer.bottom =     [{ monitor.main = 100 }, 10]
+# outer.top =        [{ monitor.main = 100 }, 10]
+
 
 
 # 'main' binding mode declaration
@@ -149,10 +182,10 @@ alt-k = 'focus up'
 alt-l = 'focus right'
 
 # See: https://nikitabobko.github.io/AeroSpace/commands#move
-alt-shift-h = 'move left'
-alt-shift-j = 'move down'
-alt-shift-k = 'move up'
-alt-shift-l = 'move right'
+# alt-shift-h = 'move left'
+# alt-shift-j = 'move down'
+# alt-shift-k = 'move up'
+# alt-shift-l = 'move right'
 
 # See: https://nikitabobko.github.io/AeroSpace/commands#resize
 alt-shift-minus = 'resize smart -50'
@@ -165,9 +198,9 @@ alt-3 = 'workspace 3'
 alt-4 = 'workspace 4'
 
 # See: https://nikitabobko.github.io/AeroSpace/commands#move-node-to-workspace
-alt-shift-1 = 'move-node-to-workspace 1 --focus-follows-window'
-alt-shift-2 = 'move-node-to-workspace 2 --focus-follows-window'
-alt-shift-3 = 'move-node-to-workspace 3 --focus-follows-window'
+alt-shift-m = 'move-node-to-workspace 1 --focus-follows-window'
+alt-shift-j = 'move-node-to-workspace 2 --focus-follows-window'
+alt-shift-u = 'move-node-to-workspace 3 --focus-follows-window'
 alt-shift-4 = 'move-node-to-workspace 4 --focus-follows-window'
 
 alt-tab = 'workspace-back-and-forth'
@@ -177,15 +210,20 @@ alt-shift-tab = 'move-workspace-to-monitor --wrap-around next'
 alt-shift-semicolon = 'mode service'
 alt-shift-enter = 'mode apps'
 
-# alt-t = 'exec-and-forget open -a /Applications/Telegram.app'
-alt-o = 'exec-and-forget open -a /Applications/Obsidian.app'
-alt-b = 'exec-and-forget open -a /Applications/Brain.fm.app'
-alt-s = 'exec-and-forget open -a /Applications/Slack.app'
-alt-q = 'exec-and-forget open -a "/System/Applications/QuickTime Player.app"'
-alt-w = 'exec-and-forget open -a /Applications/WezTerm.app'
-alt-f = 'exec-and-forget open -a /System/Library/CoreServices/Finder.app'
-alt-e = 'exec-and-forget open -a "/Applications/Final Cut Pro.app"'
-alt-z = 'exec-and-forget open -a /Applications/Zen.app'
+# Toggle main-monitor side gaps between wide (100) and narrow (500).
+alt-shift-g = 'exec-and-forget ~/.config/aerospace/toggle-gaps.sh'
+
+# alt-t = 'exec-and-forget ~/.config/aerospace/focus-app.sh Telegram'
+alt-a = 'exec-and-forget ~/.config/aerospace/focus-app.sh "Rex Beta"'
+alt-o = 'exec-and-forget ~/.config/aerospace/focus-app.sh Obsidian'
+alt-b = 'exec-and-forget ~/.config/aerospace/focus-app.sh "Brain.fm"'
+alt-m = 'exec-and-forget ~/.config/aerospace/focus-app.sh Mail'
+alt-s = 'exec-and-forget ~/.config/aerospace/focus-app.sh Slack'
+alt-q = 'exec-and-forget ~/.config/aerospace/focus-app.sh "QuickTime Player"'
+alt-w = 'exec-and-forget ~/.config/aerospace/focus-app.sh WezTerm'
+alt-f = 'exec-and-forget ~/.config/aerospace/focus-app.sh Finder'
+alt-e = ['exec-and-forget ~/.config/aerospace/focus-app.sh "Final Cut Pro"', 'exec-and-forget sleep 1 && aerospace fullscreen']
+alt-z = 'exec-and-forget ~/.config/aerospace/focus-app.sh Zen'
 
 
 # 'service' binding mode declaration.
@@ -197,7 +235,7 @@ f = ['layout floating tiling', 'mode main'] # Toggle between floating and tiling
 backspace = ['close-all-windows-but-current', 'mode main']
 
 [mode.apps.binding]
-alt-w = ['exec-and-forget open -a /Applications/WezTerm.app', 'mode main']
+alt-w = ['exec-and-forget ~/.config/aerospace/focus-app.sh WezTerm', 'mode main']
 
 [workspace-to-monitor-force-assignment]
 1 = '^Built-in.*$'
